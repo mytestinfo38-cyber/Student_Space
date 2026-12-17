@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Space | ระบบข้อมูลนักศึกษา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loginView" class="login-shell">
+  <section class="login-visual">
+    <div class="brand"><span class="brand-mark">S</span><span>STUDENT<span class="brand-light"> SPACE</span></span></div>
+    <div class="visual-copy"><span class="eyebrow">YOUR DIGITAL STUDENT PROFILE</span><h1>ทุกข้อมูลสำคัญ<br>อยู่ในพื้นที่เดียว</h1><p>พื้นที่จัดเก็บประวัติส่วนตัว เอกสาร และข้อมูลการศึกษาของคุณอย่างเป็นระเบียบ</p></div>
+    <div class="visual-foot">STUDENT SPACE · PERSONAL PORTAL</div>
+  </section>
+  <section class="login-panel">
+    <div class="login-card"><div class="mobile-brand">STUDENT SPACE</div><span class="eyebrow green">WELCOME BACK</span><h2>เข้าสู่ระบบ</h2><p class="muted">ลงชื่อเข้าใช้เพื่อจัดการข้อมูลส่วนตัวของคุณ</p>
+      <form id="loginForm"><label>ชื่อผู้ใช้ / รหัสนักศึกษา</label><input id="studentId" placeholder="กรอกชื่อผู้ใช้หรือรหัสนักศึกษา" required><label>รหัสผ่าน</label><div class="password-wrap"><input id="password" type="password" placeholder="กรอกรหัสผ่าน" required><button type="button" id="togglePass" class="eye">แสดง</button></div><div class="login-options"><label class="remember"><input type="checkbox"> จดจำการเข้าสู่ระบบ</label><a href="#" id="forgot">ลืมรหัสผ่าน?</a></div><button class="btn primary full" type="submit">เข้าสู่ระบบ <span>→</span></button></form>
+      <div class="demo-note"><b>ระบบเข้าสู่ใช้งาน</b><br>ใช้ชื่อผู้ใช้หรือรหัสนักศึกษาและรหัสผ่านที่ได้รับจากผู้ดูแลระบบ</div>
+      <p class="copyright">© 2026 Student Space · Student Information Portal</p>
+    </div>
+  </section>
+</div>
+<div id="appView" class="app-shell hidden">
+  <aside class="sidebar"><div class="brand side-brand"><span class="brand-mark">S</span><span>STUDENT<span class="brand-light"> SPACE</span></span></div>
+    <div class="side-label">เมนูหลัก</div><button class="nav-item active" data-page="profile"><span>▦</span> ภาพรวมและประวัติส่วนตัว</button><button class="nav-item" data-page="files"><span>▤</span> คลังเอกสารของฉัน</button>
+    <div class="sidebar-bottom"><div class="help-card"><div class="help-icon">?</div><b>ต้องการความช่วยเหลือ?</b><p>ติดต่อผู้ดูแลระบบของสถานศึกษา</p></div><button id="logoutBtn" class="logout">↪ ออกจากระบบ</button></div>
+  </aside>
+  <main class="main-area"><header class="topbar"><div><span class="breadcrumb">พื้นที่นักศึกษา /</span> <b id="topTitle">ภาพรวม</b></div><div class="top-user"><span class="status-dot"></span><span>บัญชีผู้ใช้งาน</span><div class="mini-avatar">น</div></div></header>
+    <section id="profilePage" class="page"><div class="page-heading"><div><span class="eyebrow green">STUDENT OVERVIEW</span><h1>ประวัติส่วนตัว</h1><p class="muted">จัดการข้อมูลส่วนตัวและข้อมูลการศึกษาของคุณ</p></div><button class="btn outline" id="editProfile">✎ แก้ไขข้อมูล</button></div>
+      <div class="welcome-card"><div><span class="welcome-tag">STUDENT PROFILE</span><h2>สวัสดี, <span id="welcomeName">นักศึกษา</span> 👋</h2><p>ยินดีต้อนรับสู่พื้นที่จัดเก็บข้อมูลส่วนตัวของคุณ</p></div><div class="welcome-art">✦</div></div>
+      <div class="stats-grid"><div class="stat-card"><span class="stat-icon mint">▤</span><div><small>เอกสารทั้งหมด</small><strong>08 <em>ไฟล์</em></strong></div></div><div class="stat-card"><span class="stat-icon lavender">◷</span><div><small>ประวัติการอัปโหลด</small><strong>12 <em>รายการ</em></strong></div></div><div class="stat-card"><span class="stat-icon peach">✓</span><div><small>สถานะข้อมูล</small><strong class="verified">พร้อมใช้งาน</strong></div></div></div>
+      <div id="adminPanel" class="panel admin-panel hidden">
+        <div class="panel-head"><div><h3>จัดการข้อมูลนักศึกษา</h3><p>เครื่องมือสำหรับผู้ดูแลระบบ เพิ่ม แก้ไข และลบข้อมูล</p></div><button class="btn primary" id="addStudentBtn">＋ เพิ่มนักศึกษา</button></div>
+        <div class="table-scroll"><table><thead><tr><th>รหัสนักศึกษา</th><th>ชื่อ-นามสกุล</th><th>สาขาวิชา</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="studentRows">
+          <tr><td>66309010001</td><td>นายณัฐวุฒิ ใจดี</td><td>เทคโนโลยีสารสนเทศ</td><td><span class="file-status">กำลังศึกษา</span></td><td><button class="mini-action edit-student">แก้ไข</button> <button class="mini-action danger delete-student">ลบ</button></td></tr>
+          <tr><td>66309010002</td><td>นางสาวกานต์พิชชา ดีงาม</td><td>เทคโนโลยีธุรกิจดิจิทัล</td><td><span class="file-status">กำลังศึกษา</span></td><td><button class="mini-action edit-student">แก้ไข</button> <button class="mini-action danger delete-student">ลบ</button></td></tr>
+        </tbody></table></div>
+        <p class="admin-hint">โหมดตัวอย่าง: ข้อมูลที่เพิ่ม แก้ไข หรือลบจะอยู่ในหน่วยความจำของหน้าเว็บเท่านั้น</p>
+      </div>
+      <div class="content-grid"><div class="panel profile-panel"><div class="panel-head"><div><h3>ข้อมูลพื้นฐาน</h3><p>ข้อมูลประจำตัวนักศึกษา</p></div><span class="pill">ข้อมูลตัวอย่าง</span></div><div class="profile-intro"><div class="profile-avatar">น</div><div><h2 id="profileName">นายณัฐวุฒิ ใจดี</h2><p>รหัสนักศึกษา <b id="profileId">66309010001</b></p><span class="tag">นักศึกษาปัจจุบัน</span></div></div><div class="info-grid"><div><small>ชื่อ-นามสกุล</small><b id="infoName">นายณัฐวุฒิ ใจดี</b></div><div><small>รหัสนักศึกษา</small><b id="infoId">66309010001</b></div><div><small>ระดับการศึกษา</small><b>ประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.)</b></div><div><small>สาขาวิชา</small><b>เทคโนโลยีสารสนเทศ</b></div><div><small>ชั้นปี</small><b>ปวส. 1</b></div><div><small>อีเมล</small><b>student@example.com</b></div><div><small>เบอร์โทรศัพท์</small><b>08X-XXX-XXXX</b></div><div><small>สถานศึกษา</small><b>วิทยาลัยเทคนิคนางรอง</b></div></div></div>
+      <div class="panel activity-panel"><div class="panel-head"><div><h3>กิจกรรมล่าสุด</h3><p>รายการใช้งานในระบบ</p></div><span class="more">ดูทั้งหมด</span></div><div class="activity"><span class="activity-icon mint">↑</span><div><b>อัปโหลดเอกสาร</b><small>สำเนาบัตรประชาชน.pdf</small></div><time>วันนี้ 09:30</time></div><div class="activity"><span class="activity-icon lavender">✎</span><div><b>แก้ไขข้อมูลส่วนตัว</b><small>ปรับปรุงข้อมูลติดต่อ</small></div><time>เมื่อวาน</time></div><div class="activity"><span class="activity-icon peach">▣</span><div><b>เพิ่มเอกสาร</b><small>ใบแสดงผลการเรียน.pdf</small></div><time>12 ธ.ค. 2569</time></div></div></div>
+    </section>
+    <section id="filesPage" class="page hidden"><div class="page-heading"><div><span class="eyebrow green">MY DOCUMENTS</span><h1>คลังเอกสารของฉัน</h1><p class="muted">จัดเก็บและจัดการเอกสารส่วนตัวอย่างเป็นระเบียบ</p></div><button class="btn primary" id="uploadBtn">＋ เพิ่มเอกสาร</button></div>
+      <div class="storage-banner"><div><b>พื้นที่จัดเก็บเอกสาร</b><p>ตัวอย่างการแสดงผลพื้นที่จัดเก็บ</p></div><div class="storage-number">1.2 GB <span>/ 5 GB</span></div><div class="progress"><i></i></div></div>
+      <div class="file-toolbar"><div class="tabs"><button class="tab active" data-filter="all">ทั้งหมด</button><button class="tab" data-filter="pdf">PDF</button><button class="tab" data-filter="image">รูปภาพ</button><button class="tab" data-filter="other">อื่น ๆ</button></div><input id="searchFiles" class="search" placeholder="⌕ ค้นหาเอกสาร..."></div>
+      <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>ชื่อเอกสาร</th><th>ประเภท</th><th>วันที่เพิ่ม</th><th>ขนาดไฟล์</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="fileRows">
+      <tr data-type="pdf"><td><span class="file-icon pdf">PDF</span><b>สำเนาบัตรประชาชน.pdf</b></td><td>PDF Document</td><td>17 ธ.ค. 2569</td><td>1.2 MB</td><td><span class="file-status">จัดเก็บแล้ว</span></td><td>•••</td></tr>
+      <tr data-type="pdf"><td><span class="file-icon pdf">PDF</span><b>ใบแสดงผลการเรียน.pdf</b></td><td>PDF Document</td><td>12 ธ.ค. 2569</td><td>850 KB</td><td><span class="file-status">จัดเก็บแล้ว</span></td><td>•••</td></tr>
+      <tr data-type="image"><td><span class="file-icon image">JPG</span><b>รูปถ่ายนักศึกษา.jpg</b></td><td>Image</td><td>10 ธ.ค. 2569</td><td>2.4 MB</td><td><span class="file-status">จัดเก็บแล้ว</span></td><td>•••</td></tr>
+      <tr data-type="other"><td><span class="file-icon doc">DOC</span><b>ประวัติส่วนตัว.docx</b></td><td>Word Document</td><td>08 ธ.ค. 2569</td><td>420 KB</td><td><span class="file-status">จัดเก็บแล้ว</span></td><td>•••</td></tr>
+      </tbody></table></div><div class="table-foot">แสดงเอกสารตัวอย่าง 4 รายการ <span>หน้า 1 จาก 1　 ‹　›</span></div></div>
+      <div id="adminFileTools" class="admin-file-tools hidden"><span>สิทธิ์ Admin: สามารถเพิ่ม แก้ไข และลบรายการเอกสารตัวอย่างได้</span><button class="btn outline" id="adminAddFile">＋ เพิ่มรายการเอกสาร</button></div>
+      <div class="panel history-panel"><div class="panel-head"><div><h3>ประวัติการจัดการไฟล์</h3><p>รายการกิจกรรมล่าสุดของคุณ</p></div></div><div class="history-row"><span class="activity-icon mint">↑</span><div><b>อัปโหลดสำเนาบัตรประชาชน.pdf</b><small>17 ธันวาคม 2569 · 09:30 น.</small></div><span class="history-done">สำเร็จ</span></div><div class="history-row"><span class="activity-icon lavender">↓</span><div><b>ดาวน์โหลดใบแสดงผลการเรียน.pdf</b><small>12 ธันวาคม 2569 · 14:15 น.</small></div><span class="history-done">สำเร็จ</span></div></div>
+    </section>
+    <footer>© 2026 Student Space · ระบบต้นแบบเพื่อการศึกษา</footer>
+  </main>
+</div>
+<div id="editModal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="closeModal">×</button><h3>แก้ไขข้อมูลตัวอย่าง</h3><p class="muted">ข้อมูลนี้จะแสดงเฉพาะในหน้าทดลอง</p><label>ชื่อ-นามสกุล</label><input id="editName" value="นายณัฐวุฒิ ใจดี"><label>รหัสนักศึกษา</label><input id="editId" value="66309010001"><button id="saveProfile" class="btn primary full">บันทึกข้อมูล</button></div></div>
+<div id="adminModal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="closeAdminModal">×</button><h3 id="adminModalTitle">เพิ่มข้อมูลนักศึกษา</h3><p class="muted">กรอกข้อมูลสำหรับรายการตัวอย่าง</p><label>รหัสนักศึกษา</label><input id="adminStudentCode" placeholder="รหัสนักศึกษา"><label>ชื่อ-นามสกุล</label><input id="adminStudentName" placeholder="ชื่อ-นามสกุล"><label>สาขาวิชา</label><input id="adminStudentDept" placeholder="สาขาวิชา"><button id="saveAdminStudent" class="btn primary full">บันทึก</button></div></div>
+<div id="toast" class="toast"></div>
+<input id="filePicker" type="file" hidden accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
